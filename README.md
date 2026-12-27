@@ -1,21 +1,60 @@
-# wordle-hints-today
+# Wordle Hints Today: past answers dataset and opener test
 
-A companion resource for Wordle players: practical strategy guides, solving tips, and a daily pointer to the day's hint — so you can sharpen your guesses instead of just guessing.
+Every past Wordle answer in one CSV file, plus a small Python script that scores any opening word against all of them. The numbers in this repo are the same ones published on [Wordle Hints Today](https://wordlehintsstoday.com/), so you can check our results or run your own.
 
-## How to use daily hints
+## What is in this repo
 
-A good hint narrows the field without handing you the answer. Here is how to make the most of them:
+| Path | What it is |
+|---|---|
+| [`data/past-answers.csv`](data/past-answers.csv) | Wordle #0 (CIGAR, 19 June 2021) to #2016 (REACT, 26 December 2026): puzzle number, date and answer |
+| [`scripts/opener_test.py`](scripts/opener_test.py) | Scores opening words against every distinct past answer. Standard library only, no installs needed |
 
-1. **Start with a strong opening word.** Words that cover the most common letters — like CRANE, SLATE, TRACE, or ADIEU — eliminate the most possibilities. A consonant-heavy opener (CRANE, STARE) followed by a vowel-heavy second guess (ADIEU) is a classic one-two punch.
+## Quick facts from the data
 
-2. **Think in letter frequency, not just favorites.** In English, E, A, R, O, T, L, I, S, and N show up far more often in Wordle answers than Q, Z, J, or X. After your opener, prioritize guesses built from untested high-frequency letters.
+- **2,017 puzzles, 1,982 different words.** 35 answers have been used twice. The first repeat was CIGAR, which returned as #1689 on 2 February 2026.
+- **Most common letters** across the 1,982 words: E, A, R, O, T, L, I, S, N, C.
+- **Most common first letter:** S (297 words), then C (168) and B (146).
+- **Most common last letter:** E (391 words), then Y (285) and T (223).
+- **31.3% of answers repeat a letter** (620 words), so do not rule out doubles.
 
-3. **Use yellows to pin down position.** A yellow letter is in the word — it just is not in *that* spot. Move it to a new slot each guess, and resist re-playing gray letters. Two or three confirmed letters in fresh positions usually crack the puzzle.
+## Opener test results
 
-4. **Hard Mode is the best teacher.** Turning on Hard Mode forces every guess to use your revealed hints, which trains you to plan two moves ahead instead of burning guesses. Even one Hard Mode puzzle a week sharpens your instincts noticeably.
+For each opener, the script works out the exact colours it would show against each of the 1,982 distinct answers and groups the answers that would look the same. *Avg left* is how many answers are still possible on average after the first guess. Lower is better.
 
-## Daily Wordle Hints
+| Opener | Avg left | Worst case | No green or yellow |
+|---|---:|---:|---:|
+| ROATE | 47.7 | 144 | 7.3% |
+| SOARE | 50.7 | 149 | 7.5% |
+| RAISE | 52.4 | 148 | 7.5% |
+| AROSE | 54.4 | 149 | 7.5% |
+| ARISE | 54.6 | 148 | 7.5% |
+| CRATE | 58.9 | 189 | 9.5% |
+| STARE | 59.3 | 189 | 9.5% |
+| TRACE | 59.6 | 189 | 9.5% |
+| SLATE | 59.8 | 183 | 9.2% |
+| SALET | 61.8 | 183 | 9.2% |
+| CRANE | 63.9 | 202 | 10.2% |
+| ADIEU | 103.9 | 229 | 7.1% |
+| AUDIO | 155.2 | 363 | 7.7% |
 
-Ready for today's puzzle? Get the daily hint, plus fresh strategy guides, at [wordlehintsstoday.com](https://wordlehintsstoday.com/).
+Common consonants (R, S, T, L) do more work than vowels. That is why vowel-heavy AUDIO and ADIEU, two very popular openers, come last.
 
-*Hints are a nudge, not a spoiler — use them, learn the patterns, and enjoy the streak.*
+## Run it yourself
+
+```bash
+python scripts/opener_test.py                # the 13 openers above
+python scripts/opener_test.py CRANE PLANT    # any words you want to compare
+```
+
+Python 3.8 or newer. The script only uses the standard library.
+
+## More Wordle help
+
+- [Today's Wordle hints](https://wordlehintsstoday.com/): step-by-step, spoiler-free clues
+- [Best Wordle starting words](https://wordlehintsstoday.com/best-wordle-starting-words/): the full write-up of this test
+- [Past Wordle answers](https://wordlehintsstoday.com/past-wordle-answers/): searchable archive by date and word
+- [Wordle strategy guide](https://wordlehintsstoday.com/wordle-strategy-guide/) and [hard mode guide](https://wordlehintsstoday.com/wordle-hard-mode/)
+
+## Notes
+
+Maintained by the team behind Wordle Hints Today. Wordle is a trademark of The New York Times Company; this project is not affiliated with or endorsed by it. The script is released under the MIT licence (see `LICENSE`).
